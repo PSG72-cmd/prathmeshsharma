@@ -78,7 +78,7 @@ export default function ContactContent() {
                     <span className="font-mono text-[11px] tracking-[0.15em] text-text-dim group-hover:text-accent transition-colors duration-200">
                       {link.label.toUpperCase()}
                     </span>
-                    <span className="ml-auto font-mono text-[11px] text-text-muted group-hover:text-accent transition-colors duration-200">
+                    <span className="ml-auto min-w-0 text-right break-words font-mono text-[11px] text-text-muted group-hover:text-accent transition-colors duration-200">
                       {link.type === "email"
                         ? "prathmeshsharma72@gmail.com"
                         : link.type === "github"
@@ -87,7 +87,10 @@ export default function ContactContent() {
                             ? "prathmesh-sharma-95ab39253"
                             : "Download PDF"}
                     </span>
-                    <span className="font-mono text-accent opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                    <span
+                      aria-hidden="true"
+                      className="hidden lg:inline font-mono text-accent opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                    >
                       &rarr;
                     </span>
                   </a>
@@ -174,6 +177,7 @@ export default function ContactContent() {
                   <textarea
                     id="contact-message"
                     required
+                    minLength={5}
                     maxLength={5000}
                     rows={5}
                     value={formData.message}
@@ -188,7 +192,7 @@ export default function ContactContent() {
                 <button
                   type="submit"
                   disabled={formState === "sending"}
-                  className="inline-flex items-center font-mono text-[11px] tracking-[0.15em] uppercase px-6 py-3 bg-accent text-bg border border-accent hover:border-text hover:translate-y-[-4px] transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="inline-flex items-center min-h-[44px] font-mono text-[11px] tracking-[0.15em] uppercase px-6 py-3 bg-accent text-bg border border-accent hover:border-text hover:translate-y-[-4px] transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {formState === "sending"
                     ? "SENDING..."
@@ -197,17 +201,19 @@ export default function ContactContent() {
                       : "SEND MESSAGE"}
                 </button>
 
-                {formState === "sent" && (
-                  <p className="font-mono text-[11px] text-accent mt-2">
-                    Message sent. I&apos;ll get back to you soon.
-                  </p>
-                )}
+                <div role="status" aria-live="polite">
+                  {formState === "sent" && (
+                    <p className="font-mono text-[11px] text-accent mt-2">
+                      Message sent. I&apos;ll get back to you soon.
+                    </p>
+                  )}
 
-                {formState === "error" && (
-                  <p className="font-mono text-[11px] text-red-400 mt-2">
-                    {errorMessage || "Something went wrong. Try emailing directly instead."}
-                  </p>
-                )}
+                  {formState === "error" && (
+                    <p className="font-mono text-[11px] text-red-700 dark:text-red-400 mt-2">
+                      {errorMessage || "Something went wrong. Try emailing directly instead."}
+                    </p>
+                  )}
+                </div>
               </form>
             </RevealItem>
           </SectionReveal>

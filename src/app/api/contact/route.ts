@@ -97,6 +97,14 @@ export async function POST(req: NextRequest) {
     const toEmail = process.env.CONTACT_TO_EMAIL || "prathmeshsharma72@gmail.com";
 
     if (!apiKey) {
+      // In production, never report success for a message that was not sent.
+      if (process.env.NODE_ENV === "production") {
+        console.error("RESEND_API_KEY is not set. Contact message was not sent.");
+        return NextResponse.json(
+          { error: "Message could not be sent. Please email directly instead." },
+          { status: 503 }
+        );
+      }
       console.warn("RESEND_API_KEY is not set. Simulating email send in development.");
       return NextResponse.json({
         success: true,
