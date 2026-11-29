@@ -202,8 +202,6 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "Reinforcement Learning"],
     repoUrl: "https://github.com/PSG72-cmd/Cognition-Env",
-    // TODO: replace with { type: "live", url, embeddable } once a demo link exists,
-    // or { type: "gallery", images, note } once screenshots are in public/projects/cognition-env/.
     demo: [{ type: "none" }],
     size: "small",
   },
@@ -223,8 +221,6 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "Google Gemini API", "Streamlit", "SQLite"],
     repoUrl: "https://github.com/PSG72-cmd/bondkeeper",
-    // TODO: replace with { type: "live", url, embeddable } once a demo link exists,
-    // or { type: "gallery", images, note } once screenshots are in public/projects/ai-agent-capstone/.
     demo: [{ type: "none" }],
     size: "small",
   },
