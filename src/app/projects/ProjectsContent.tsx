@@ -3,6 +3,7 @@
 import { projects } from "@/lib/data";
 import SectionReveal, { RevealItem } from "@/components/SectionReveal";
 import Button from "@/components/Button";
+import ProjectDemo from "@/components/ProjectDemo";
 
 export default function ProjectsContent() {
   return (
@@ -88,15 +89,10 @@ export default function ProjectsContent() {
                 </div>
               </RevealItem>
 
-              {/* Action links */}
-              {(project.liveUrl || project.repoUrl) && (
+              {/* Action links (live links are rendered in the Demo section) */}
+              {project.repoUrl && (
                 <RevealItem index={3}>
                   <div className="flex flex-wrap items-center gap-4">
-                    {project.liveUrl && (
-                      <Button href={project.liveUrl} variant="filled" external>
-                        View Live &rarr;
-                      </Button>
-                    )}
                     {project.repoUrl && (
                       <Button href={project.repoUrl} variant="outline" external>
                         {project.repoLabel ?? "GitHub Repo"} &rarr;
@@ -106,6 +102,8 @@ export default function ProjectsContent() {
                 </RevealItem>
               )}
             </SectionReveal>
+
+            <ProjectDemo project={project} />
           </div>
         </section>
       ))}

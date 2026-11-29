@@ -10,12 +10,7 @@ interface ButtonProps {
   external?: boolean;
 }
 
-export default function Button({
-  href,
-  variant,
-  children,
-  external = false,
-}: ButtonProps) {
+export function buttonClasses(variant: ButtonProps["variant"]) {
   const baseClasses =
     "relative inline-flex items-center justify-center min-h-[44px] font-mono text-[11px] tracking-[0.15em] uppercase px-6 py-3 border transition-all duration-200 cursor-pointer";
 
@@ -24,7 +19,16 @@ export default function Button({
       ? "bg-accent text-bg border-accent hover:border-text hover:translate-y-[-4px]"
       : "bg-transparent text-text-muted border-border hover:border-accent hover:text-accent hover:translate-y-[-4px]";
 
-  const className = `${baseClasses} ${variantClasses}`;
+  return `${baseClasses} ${variantClasses}`;
+}
+
+export default function Button({
+  href,
+  variant,
+  children,
+  external = false,
+}: ButtonProps) {
+  const className = buttonClasses(variant);
 
   if (external) {
     return (

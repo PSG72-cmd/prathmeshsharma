@@ -1,3 +1,16 @@
+export interface DemoImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export type ProjectDemo =
+  | { type: "none" }
+  | { type: "live"; url: string; embeddable: boolean }
+  | { type: "gallery"; images: DemoImage[]; note: string }
+  | { type: "interactive"; component: "concurrency" };
+
 export interface Project {
   slug: string;
   name: string;
@@ -8,6 +21,7 @@ export interface Project {
   liveUrl?: string;
   repoUrl?: string;
   repoLabel?: string;
+  demo: ProjectDemo[];
   size: "large" | "small";
 }
 
@@ -48,6 +62,13 @@ export const projects: Project[] = [
     stack: ["React", "JavaScript", "Tailwind CSS", "PostHog", "Vercel"],
     liveUrl: "https://attendance-bunk-planner.vercel.app",
     repoUrl: "https://github.com/PSG72-cmd/Attendance-Bunk-planner",
+    demo: [
+      {
+        type: "live",
+        url: "https://attendance-bunk-planner.vercel.app",
+        embeddable: true,
+      },
+    ],
     size: "large",
   },
   {
@@ -85,6 +106,51 @@ export const projects: Project[] = [
     ],
     repoUrl: "https://github.com/dhruvsharaf18/SCMS",
     repoLabel: "View source",
+    demo: [
+      {
+        type: "gallery",
+        images: [
+          {
+            src: "/projects/ccms/ccms-owner-dashboard.png",
+            alt: "Owner dashboard with 30-day revenue trend and KPIs",
+            width: 1440,
+            height: 900,
+          },
+          {
+            src: "/projects/ccms/ccms-court-bookings.png",
+            alt: "Front desk court booking grid by sport and time slot",
+            width: 1440,
+            height: 900,
+          },
+          {
+            src: "/projects/ccms/ccms-bar-pos.png",
+            alt: "Bar and kitchen POS with tables and menu",
+            width: 1440,
+            height: 900,
+          },
+          {
+            src: "/projects/ccms/ccms-payments-ledger.png",
+            alt: "Payments ledger with source and method filters and refunds",
+            width: 1440,
+            height: 900,
+          },
+          {
+            src: "/projects/ccms/ccms-member-booking.png",
+            alt: "Member portal court booking with daily limit",
+            width: 1440,
+            height: 900,
+          },
+          {
+            src: "/projects/ccms/ccms-public-availability.png",
+            alt: "Public court availability schedule",
+            width: 1440,
+            height: 900,
+          },
+        ],
+        note: "Screenshots from a local run with seeded demo data.",
+      },
+      { type: "interactive", component: "concurrency" },
+    ],
     size: "small",
   },
   {
@@ -112,6 +178,13 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://market-sentiment-kappa.vercel.app",
     repoUrl: "https://github.com/PSG72-cmd/market-sentiment",
+    demo: [
+      {
+        type: "live",
+        url: "https://market-sentiment-kappa.vercel.app",
+        embeddable: true,
+      },
+    ],
     size: "large",
   },
   {
@@ -129,6 +202,9 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "Reinforcement Learning"],
     repoUrl: "https://github.com/PSG72-cmd/Cognition-Env",
+    // TODO: replace with { type: "live", url, embeddable } once a demo link exists,
+    // or { type: "gallery", images, note } once screenshots are in public/projects/cognition-env/.
+    demo: [{ type: "none" }],
     size: "small",
   },
   {
@@ -147,6 +223,9 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "Google Gemini API", "Streamlit", "SQLite"],
     repoUrl: "https://github.com/PSG72-cmd/bondkeeper",
+    // TODO: replace with { type: "live", url, embeddable } once a demo link exists,
+    // or { type: "gallery", images, note } once screenshots are in public/projects/ai-agent-capstone/.
+    demo: [{ type: "none" }],
     size: "small",
   },
 ];
