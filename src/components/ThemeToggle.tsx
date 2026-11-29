@@ -25,7 +25,7 @@ export default function ThemeToggle() {
       aria-checked={isDark}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       onClick={toggleTheme}
-      className="group relative flex items-center justify-center p-2 focus:outline-none cursor-pointer"
+      className="group relative flex items-center justify-center min-h-[44px] min-w-[44px] p-2 focus:outline-none cursor-pointer"
       title={isDark ? "Switch to light theme" : "Switch to dark theme"}
     >
       {/* Slider Track */}

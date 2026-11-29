@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://prathmeshsharma.vercel.app",
+    url: "https://prathmeshsharma-ten.vercel.app",
     title: "Prathmesh Sharma — AI/ML & Full-Stack Developer",
     description:
       "Builds AI-powered products end-to-end — model logic to deployed interface. Three shipped independently.",

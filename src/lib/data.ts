@@ -69,7 +69,7 @@ export const projects: Project[] = [
         embeddable: true,
       },
     ],
-    size: "large",
+    size: "small",
   },
   {
     slug: "ccms",
@@ -151,7 +151,7 @@ export const projects: Project[] = [
       },
       { type: "interactive", component: "concurrency" },
     ],
-    size: "small",
+    size: "large",
   },
   {
     slug: "financial-sentiment",

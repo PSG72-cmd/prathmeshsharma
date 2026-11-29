@@ -57,7 +57,7 @@ export default function Nav() {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 font-mono text-[11px] tracking-[0.15em] text-text-dim hover:text-accent border border-border bg-surface/60 hover:border-accent transition-colors duration-200"
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 font-mono text-[11px] tracking-[0.15em] text-text-dim hover:text-accent border border-border bg-surface/60 hover:border-accent transition-colors duration-200"
             >
               <span>RESUME</span>
               <span aria-hidden="true">{"\u2197"}</span>

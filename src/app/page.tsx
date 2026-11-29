@@ -10,7 +10,7 @@ import { projects, skills, currentlyExploring } from "@/lib/data";
 import { EXPO_OUT } from "@/lib/motion";
 
 export default function HomePage() {
-  // Featured projects in bento order: Attendance (large), CCMS (small), Financial Sentiment (large), Cognition, AI Agent (small)
+  // Featured projects in bento order: Attendance (small), CCMS (large), Financial Sentiment (large), Cognition, AI Agent (small)
   const featuredOrder = [
     "attendance-planner",
     "ccms",

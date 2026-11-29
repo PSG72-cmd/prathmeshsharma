@@ -155,7 +155,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-mono text-[11px] tracking-wider uppercase px-3 py-1.5 border border-accent/50 bg-accent/10 text-accent hover:bg-accent hover:text-bg transition-all duration-200"
+              className="inline-flex items-center gap-1 min-h-[44px] font-mono text-[11px] tracking-wider uppercase px-3 py-1.5 border border-accent/50 bg-accent/10 text-accent hover:bg-accent hover:text-bg transition-all duration-200"
             >
               <span>Live Demo</span>
               <span aria-hidden="true">{"\u2197"}</span>
@@ -166,7 +166,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-mono text-[11px] tracking-wider uppercase px-3 py-1.5 border border-border bg-surface text-text-muted hover:border-text-dim hover:text-text transition-all duration-200"
+              className="inline-flex items-center gap-1 min-h-[44px] font-mono text-[11px] tracking-wider uppercase px-3 py-1.5 border border-border bg-surface text-text-muted hover:border-text-dim hover:text-text transition-all duration-200"
             >
               <span>{project.repoLabel ?? "GitHub Repo"}</span>
               <span aria-hidden="true">{"\u2197"}</span>
