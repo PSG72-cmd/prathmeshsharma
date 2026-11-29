@@ -99,7 +99,7 @@ export default function ProjectsContent() {
                     )}
                     {project.repoUrl && (
                       <Button href={project.repoUrl} variant="outline" external>
-                        GitHub Repo &rarr;
+                        {project.repoLabel ?? "GitHub Repo"} &rarr;
                       </Button>
                     )}
                   </div>

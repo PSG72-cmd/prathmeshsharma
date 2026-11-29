@@ -10,9 +10,10 @@ import { projects, skills, currentlyExploring } from "@/lib/data";
 import { EXPO_OUT } from "@/lib/motion";
 
 export default function HomePage() {
-  // Featured projects in bento order: Attendance, Financial Sentiment (large), Cognition, AI Agent (small)
+  // Featured projects in bento order: Attendance (large), CCMS (small), Financial Sentiment (large), Cognition, AI Agent (small)
   const featuredOrder = [
     "attendance-planner",
+    "ccms",
     "financial-sentiment",
     "cognition-env",
     "ai-agent-capstone",
@@ -96,7 +97,7 @@ export default function HomePage() {
         <SectionReveal>
           <h2 className="font-display text-text mb-2">Featured Work</h2>
           <p className="font-mono text-[11px] tracking-[0.15em] text-text-dim mb-12">
-            SELECTED PROJECTS — 2024–2025
+            SELECTED PROJECTS — 2024–2026
           </p>
         </SectionReveal>
 

@@ -7,6 +7,7 @@ export interface Project {
   stack: string[];
   liveUrl?: string;
   repoUrl?: string;
+  repoLabel?: string;
   size: "large" | "small";
 }
 
@@ -48,6 +49,43 @@ export const projects: Project[] = [
     liveUrl: "https://attendance-bunk-planner.vercel.app",
     repoUrl: "https://github.com/PSG72-cmd/Attendance-Bunk-planner",
     size: "large",
+  },
+  {
+    slug: "ccms",
+    name: "Champions Club Management System (CCMS)",
+    tagline:
+      "Court booking, bar POS, shop and payments for a sports club. 92 API endpoints, 215 tests, built in 24 hours.",
+    description: [
+      "Full-stack club management platform built at Odoo x LDCE Ahmedabad Hackathon '26 (October 2026, 24-hour team project). My role: backend lead, plus frontend contributions.",
+      "Built the FastAPI + PostgreSQL backend: 92 REST endpoints across 33 tables covering court booking, gear shop and stock, bar POS with kitchen flow, payments ledger, leads, invoices and HR.",
+      "Implemented 5-role RBAC (Owner, Manager, Front Desk, Bar Staff, Member) with argon2 hashing, JWT sessions, login lockout, rate limiting and audit logging.",
+      "Prevented double-bookings and overselling with database constraints. A concurrency test confirmed exactly 1 booking from 50 simultaneous requests on one court slot.",
+      "Wrote 215 automated tests with pytest covering RBAC, IDOR protection, pricing tiers, refunds and payroll.",
+      "Contributed to the React + TypeScript frontend: role-guarded routes and live API integration for the dashboard, payments and bar modules.",
+      "Containerized with Docker Compose and nginx. Runs offline on one laptop and is reachable from phones over the LAN.",
+    ],
+    stats: [
+      { label: "ENDPOINTS", value: "92" },
+      { label: "TESTS", value: "215" },
+    ],
+    stack: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "Pydantic",
+      "pytest",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "React Query",
+      "Docker",
+      "nginx",
+    ],
+    repoUrl: "https://github.com/dhruvsharaf18/SCMS",
+    repoLabel: "View source",
+    size: "small",
   },
   {
     slug: "financial-sentiment",
@@ -231,6 +269,12 @@ export const timeline: TimelineEntry[] = [
     title: "Financial Sentiment Analysis",
     description:
       "End-to-end ML pipeline with custom lexicon, benchmarked 5 algorithms, deployed full-stack app.",
+  },
+  {
+    date: "2026",
+    title: "Odoo x LDCE Hackathon '26, Participant",
+    description:
+      "Backend lead on CCMS, a sports club management platform with 92 API endpoints and 215 tests, built in 24 hours.",
   },
 ];
 
