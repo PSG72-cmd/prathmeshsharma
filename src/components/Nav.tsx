@@ -60,7 +60,7 @@ export default function Nav() {
               className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 font-mono text-[11px] tracking-[0.15em] text-text-dim hover:text-accent border border-border bg-surface/60 hover:border-accent transition-colors duration-200"
             >
               <span>RESUME</span>
-              <span aria-hidden="true">&nearr;</span>
+              <span aria-hidden="true">{"\u2197"}</span>
             </a>
 
             <ThemeToggle />
@@ -139,7 +139,7 @@ export default function Nav() {
                   className="flex items-center justify-between min-h-[44px] font-mono text-[12px] tracking-[0.15em] text-text-dim hover:text-accent py-2"
                 >
                   <span>RESUME</span>
-                  <span aria-hidden="true">&nearr;</span>
+                  <span aria-hidden="true">{"\u2197"}</span>
                 </a>
               </li>
             </ul>

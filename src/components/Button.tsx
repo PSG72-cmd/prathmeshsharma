@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { EXPO_OUT } from "@/lib/motion";
 import Link from "next/link";
 
 interface ButtonProps {

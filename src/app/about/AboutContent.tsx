@@ -150,7 +150,7 @@ export default function AboutContent() {
                   Outside the editor
                 </h2>
                 <p className="text-text-muted leading-relaxed">
-                  Basketball (college team) and chess aren't just hobbies — they
+                  Basketball (college team) and chess aren&apos;t just hobbies — they
                   shape how I think about problems. Basketball is about systems:
                   positioning, reading the play two moves ahead, executing under
                   pressure with a team. Chess is pure pattern recognition and

@@ -20,7 +20,7 @@ export default function ProjectsContent() {
       </section>
 
       {/* Project Sections */}
-      {projects.map((project, projectIndex) => (
+      {projects.map((project) => (
         <section
           key={project.slug}
           id={project.slug}
