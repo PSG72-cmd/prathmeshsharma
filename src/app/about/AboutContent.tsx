@@ -1,6 +1,5 @@
-"use client";
-
 import Image from "next/image";
+import portrait from "../portrait.webp";
 import Link from "next/link";
 import SectionReveal, { RevealItem } from "@/components/SectionReveal";
 import { timeline, certifications, languages } from "@/lib/data";
@@ -55,10 +54,10 @@ export default function AboutContent() {
             <div className="w-full max-w-[340px] border border-border bg-surface p-4 corner-brackets relative">
               <div className="relative aspect-square w-full overflow-hidden border border-border bg-bg/50">
                 <Image
-                  src="/prathmesh.jpg"
+                  src={portrait}
                   alt="Prathmesh Sharma"
                   fill
-                  sizes="(max-width: 640px) 280px, 340px"
+                  unoptimized
                   className="object-cover object-center filter grayscale contrast-[1.05] hover:grayscale-0 transition-all duration-500"
                 />
               </div>

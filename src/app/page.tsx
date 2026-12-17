@@ -1,4 +1,5 @@
 import Image from "next/image";
+import portrait from "./portrait.webp";
 import Link from "next/link";
 import Button from "@/components/Button";
 import Hero from "@/components/Hero";
@@ -34,10 +35,10 @@ export default function HomePage() {
                 {/* Photo frame */}
                 <div className="relative aspect-square w-full overflow-hidden border border-border bg-bg/50">
                   <Image
-                    src="/prathmesh.jpg"
+                    src={portrait}
                     alt="Prathmesh Sharma"
                     fill
-                    sizes="(max-width: 768px) 270px, 340px"
+                    unoptimized
                     className="object-cover object-center saturate-[.72] hover:saturate-100 transition-all duration-500"
                     priority
                   />

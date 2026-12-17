@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { animate, useInView, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 
 const highlights = [
@@ -13,21 +12,32 @@ const highlights = [
 
 function Counter({ value }: { value: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const visible = useInView(ref, { once: true });
-  const reduced = useReducedMotion();
   useEffect(() => {
-    if (!visible || reduced) return;
-    const animation = animate(0, value, {
-      duration: 0.8,
-      ease: "easeOut",
-      onUpdate: n => {
-        if (ref.current) ref.current.textContent = Math.round(n).toLocaleString("en-US");
-      },
+    const element = ref.current;
+    if (!element || !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      element.getBoundingClientRect().top < window.innerHeight) return;
+
+    // Never reset numbers already visible when the server-rendered page hydrates.
+    const format = new Intl.NumberFormat("en-US");
+    let frame = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const start = performance.now();
+      function tick(now: number) {
+        const progress = Math.min(1, Math.max(0, (now - start) / 600));
+        if (element) element.textContent = format.format(Math.round(value * (1 - (1 - progress) ** 3)));
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
     });
+    observer.observe(element);
     return () => {
-      animation.stop();
+      observer.disconnect();
+      cancelAnimationFrame(frame);
     };
-  }, [visible, reduced, value]);
+  }, [value]);
   return <span ref={ref}>{value.toLocaleString("en-US")}</span>;
 }
 
@@ -36,7 +46,7 @@ export default function Highlights() {
     <div className="border-y border-border bg-surface">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-y-6 px-6 py-7 md:grid-cols-4 md:px-8">
         {highlights.map(({ value, label, slug, suffix }) => (
-          <Link key={label} href={`/projects/${slug}`} aria-label={`${value}${suffix ?? ""} ${label}`}
+          <Link key={label} href={`/projects/${slug}`} prefetch={false} aria-label={`${value}${suffix ?? ""} ${label}`}
             className="group border-border pl-4 even:border-l md:border-l md:pl-7 first:pl-0 first:border-l-0 max-md:odd:pl-0">
             <span className="font-display text-3xl tabular-nums text-text group-hover:text-accent sm:text-4xl">
               <Counter value={value} />{suffix}

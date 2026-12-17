@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { navItems } from "@/lib/data";
 import ThemeToggle from "@/components/ThemeToggle";
 
@@ -34,19 +33,14 @@ export default function Nav() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    prefetch={item.href === "/playground" ? false : null}
                     className={`
                       relative flex items-center min-h-[44px] py-2 font-mono text-[11px] tracking-[0.15em] transition-colors duration-200
                       ${isActive ? "text-accent" : "text-text-dim hover:text-text-muted"}
                     `}
                   >
                     {item.label}
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-underline"
-                        className="absolute bottom-1.5 left-0 right-0 h-px bg-accent"
-                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                      />
-                    )}
+                    <span className={`absolute bottom-1.5 left-0 right-0 h-px bg-accent transition-transform ${isActive ? "scale-x-100" : "scale-x-0"}`} />
                   </Link>
                 </li>
               );
@@ -99,14 +93,9 @@ export default function Nav() {
       </nav>
 
       {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden border-t border-b border-border bg-surface shadow-2xl overflow-hidden"
+      {mobileOpen && (
+          <div
+            className="mobile-menu md:hidden border-t border-b border-border bg-surface shadow-2xl overflow-hidden"
           >
             <ul className="flex flex-col px-6 py-4 gap-1">
               {navItems.map((item) => {
@@ -115,6 +104,7 @@ export default function Nav() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
+                      prefetch={false}
                       onClick={() => setMobileOpen(false)}
                       className={`
                         flex items-center min-h-[44px] font-mono text-[12px] tracking-[0.15em] py-2
@@ -145,9 +135,8 @@ export default function Nav() {
                 </a>
               </li>
             </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </header>
   );
 }

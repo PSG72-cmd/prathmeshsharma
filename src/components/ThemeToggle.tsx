@@ -2,7 +2,6 @@
 
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 
 export default function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -31,16 +30,8 @@ export default function ThemeToggle() {
       {/* Slider Track */}
       <div className="relative h-6 w-11 rounded-full border border-border bg-bg/80 p-0.5 transition-colors duration-200 group-hover:border-accent">
         {/* Animated Thumb */}
-        <motion.div
-          className="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-border bg-surface text-text shadow-sm"
-          animate={{
-            x: isDark ? 20 : 0,
-          }}
-          transition={{
-            type: "spring",
-            stiffness: 500,
-            damping: 30,
-          }}
+        <div
+          className="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-border bg-surface text-text shadow-sm transition-transform dark:translate-x-5"
         >
           {isDark ? (
             /* Moon SVG icon */
@@ -76,7 +67,7 @@ export default function ThemeToggle() {
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
             </svg>
           )}
-        </motion.div>
+        </div>
       </div>
     </button>
   );

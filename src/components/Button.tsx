@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Link from "next/link";
 
 interface ButtonProps {
@@ -32,20 +29,19 @@ export default function Button({
 
   if (external) {
     return (
-      <motion.a
+      <a
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className={className}
-        whileTap={{ scale: 0.98, y: 1 }}
+        className={`${className} active:scale-[.98] active:translate-y-px`}
       >
         {children}
-      </motion.a>
+      </a>
     );
   }
 
   return (
-    <Link href={href} className={className}>
+    <Link href={href} prefetch={href.startsWith("/playground") ? false : null} className={className}>
       {children}
     </Link>
   );

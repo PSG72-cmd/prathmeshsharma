@@ -1,8 +1,4 @@
-"use client";
-
-import { motion, useInView } from "framer-motion";
-import { useRef, ReactNode } from "react";
-import { scrollReveal, staggerContainer } from "@/lib/motion";
+import type { ReactNode } from "react";
 
 interface SectionRevealProps {
   children: ReactNode;
@@ -15,33 +11,10 @@ export default function SectionReveal({
   className = "",
   stagger = false,
 }: SectionRevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
-
-  if (stagger) {
-    return (
-      <motion.div
-        ref={ref}
-        className={className}
-        variants={staggerContainer}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-      >
-        {children}
-      </motion.div>
-    );
-  }
-
   return (
-    <motion.div
-      ref={ref}
-      className={className}
-      variants={scrollReveal}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
-    >
+    <div className={`${stagger ? "" : "section-reveal"} ${className}`}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -56,8 +29,8 @@ export function RevealItem({
   index?: number;
 }) {
   return (
-    <motion.div className={className} variants={scrollReveal} custom={index}>
+    <div className={`section-reveal ${className}`} style={{ animationRangeEnd: `entry ${60 + Math.min(index, 4) * 10}px` }}>
       {children}
-    </motion.div>
+    </div>
   );
 }
