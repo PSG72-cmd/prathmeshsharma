@@ -6,44 +6,44 @@
 
 :root {
   /* Light mode (drafting paper aesthetic) */
-  --bg-rgb: 245 243 239;
-  --surface-rgb: 255 255 255;
-  --border-rgb: 216 219 221;
-  --text-rgb: 20 23 27;
-  --text-muted-rgb: 78 85 97;
-  --text-dim-rgb: 114 120 131;
-  --accent-rgb: 211 84 0;
-  --accent-dim-rgb: 230 126 34;
+  --bg-rgb: 248 241 228;
+  --surface-rgb: 255 252 246;
+  --border-rgb: 230 217 194;
+  --text-rgb: 43 33 24;
+  --text-muted-rgb: 91 70 50;
+  --text-dim-rgb: 122 101 80;
+  --accent-rgb: 161 85 25;
+  --accent-dim-rgb: 200 121 44;
 
-  --bg: #F5F3EF;
-  --surface: #FFFFFF;
-  --border: #D8DBDD;
-  --text: #14171B;
-  --text-muted: #4E5561;
-  --text-dim: #727883;
-  --accent: #D35400;
-  --accent-dim: #E67E22;
+  --bg: #F8F1E4;
+  --surface: #FFFCF6;
+  --border: #E6D9C2;
+  --text: #2B2118;
+  --text-muted: #5B4632;
+  --text-dim: #7A6550;
+  --accent: #A15519;
+  --accent-dim: #C8792C;
 }
 
 .dark {
   /* Dark mode (blueprint console aesthetic) */
-  --bg-rgb: 11 13 16;
-  --surface-rgb: 20 23 27;
-  --border-rgb: 38 43 49;
-  --text-rgb: 242 243 245;
-  --text-muted-rgb: 199 203 209;
-  --text-dim-rgb: 133 141 153;
-  --accent-rgb: 255 122 48;
-  --accent-dim-rgb: 122 61 26;
+  --bg-rgb: 20 16 12;
+  --surface-rgb: 31 25 20;
+  --border-rgb: 58 46 35;
+  --text-rgb: 244 233 212;
+  --text-muted-rgb: 217 201 174;
+  --text-dim-rgb: 160 140 116;
+  --accent-rgb: 240 160 75;
+  --accent-dim-rgb: 91 70 50;
 
-  --bg: #0B0D10;
-  --surface: #14171B;
-  --border: #262B31;
-  --text: #F2F3F5;
-  --text-muted: #C7CBD1;
-  --text-dim: #858D99;
-  --accent: #FF7A30;
-  --accent-dim: #7A3D1A;
+  --bg: #14100C;
+  --surface: #1F1914;
+  --border: #3A2E23;
+  --text: #F4E9D4;
+  --text-muted: #D9C9AE;
+  --text-dim: #A08C74;
+  --accent: #F0A04B;
+  --accent-dim: #5B4632;
 }
 
 /* ─── Base ─────────────────────────────────────────────────────────────────── */
@@ -101,15 +101,15 @@ h3 {
 
 .blueprint-grid {
   background-image:
-    linear-gradient(to right, rgba(200, 205, 210, 0.45) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(200, 205, 210, 0.45) 1px, transparent 1px);
+    linear-gradient(to right, rgba(236, 228, 212, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 228, 212, 0.45) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
 .dark .blueprint-grid {
   background-image:
-    linear-gradient(to right, rgba(38, 43, 49, 0.3) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(38, 43, 49, 0.3) 1px, transparent 1px);
+    linear-gradient(to right, rgb(var(--border-rgb) / 0.3) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--border-rgb) / 0.3) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
@@ -147,7 +147,7 @@ h3 {
 .hero-vignette {
   background: radial-gradient(
     ellipse 60% 50% at 50% 30%,
-    rgba(211, 84, 0, 0.05) 0%,
+    rgb(var(--accent-rgb) / 0.05) 0%,
     transparent 70%
   );
 }
@@ -155,7 +155,7 @@ h3 {
 .dark .hero-vignette {
   background: radial-gradient(
     ellipse 60% 50% at 50% 30%,
-    rgba(255, 122, 48, 0.04) 0%,
+    rgb(var(--accent-rgb) / 0.04) 0%,
     transparent 70%
   );
 }

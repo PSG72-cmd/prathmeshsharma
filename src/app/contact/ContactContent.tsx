@@ -209,7 +209,7 @@ export default function ContactContent() {
                   )}
 
                   {formState === "error" && (
-                    <p className="font-mono text-[11px] text-red-700 dark:text-red-400 mt-2">
+                    <p className="font-mono text-[11px] text-accent mt-2">
                       {errorMessage || "Something went wrong. Try emailing directly instead."}
                     </p>
                   )}

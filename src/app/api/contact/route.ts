@@ -120,13 +120,13 @@ export async function POST(req: NextRequest) {
       subject: `New portfolio inquiry from ${name.trim()}`,
       text: `Name: ${name.trim()}\nEmail: ${email.trim()}\n\nMessage:\n${message.trim()}`,
       html: `
-        <div style="font-family: sans-serif; line-height: 1.6; color: #14171B; max-width: 600px; padding: 24px; border: 1px solid #D8DBDD;">
-          <h2 style="margin-top: 0; color: #D35400;">New Portfolio Message</h2>
+        <div style="font-family: sans-serif; line-height: 1.6; color: #2B2118; background: #FFFCF6; max-width: 600px; padding: 24px; border: 1px solid #E6D9C2;">
+          <h2 style="margin-top: 0; color: #A15519;">New Portfolio Message</h2>
           <p><strong>Name:</strong> ${sanitizedName}</p>
-          <p><strong>Email:</strong> <a href="mailto:${sanitizedEmail}">${sanitizedEmail}</a></p>
-          <hr style="border: 0; border-top: 1px solid #D8DBDD; margin: 20px 0;" />
+          <p><strong>Email:</strong> <a style="color: #A15519;" href="mailto:${sanitizedEmail}">${sanitizedEmail}</a></p>
+          <hr style="border: 0; border-top: 1px solid #E6D9C2; margin: 20px 0;" />
           <p><strong>Message:</strong></p>
-          <div style="background: #F5F3EF; padding: 16px; border-radius: 4px; border: 1px solid #D8DBDD;">
+          <div style="background: #F8F1E4; padding: 16px; border-radius: 4px; border: 1px solid #E6D9C2;">
             ${sanitizedMessage}
           </div>
         </div>
