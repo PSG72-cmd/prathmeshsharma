@@ -3,6 +3,7 @@ import { Fraunces, Schibsted_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import Providers from "@/components/Providers";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -25,13 +26,15 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const description = "Prathmesh Sharma builds web apps and machine learning systems in Ahmedabad. Explore his case studies, live projects and interactive experiments.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://prathmeshsharma-ten.vercel.app"),
   title: {
     default: "Prathmesh Sharma — AI/ML & Full-Stack Developer",
     template: "%s — Prathmesh Sharma",
   },
-  description:
-    "3rd-year B.Tech CSE student who builds AI-powered products end-to-end. Three shipped independently, including a React app with 50+ real users.",
+  description,
   keywords: [
     "Prathmesh Sharma",
     "AI/ML developer",
@@ -48,23 +51,19 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://prathmeshsharma-ten.vercel.app",
     title: "Prathmesh Sharma — AI/ML & Full-Stack Developer",
-    description:
-      "Builds AI-powered products end-to-end — model logic to deployed interface. Three shipped independently.",
+    description,
     siteName: "Prathmesh Sharma",
   },
   twitter: {
     card: "summary_large_image",
     title: "Prathmesh Sharma — AI/ML & Full-Stack Developer",
-    description:
-      "Builds AI-powered products end-to-end — model logic to deployed interface.",
+    description,
   },
   robots: {
     index: true,
     follow: true,
   },
 };
-
-import Providers from "@/components/Providers";
 
 export default function RootLayout({
   children,
@@ -86,7 +85,7 @@ export default function RootLayout({
         </a>
         <Providers>
           <Nav />
-          <main id="main-content" className="flex-1 pt-16">
+          <main id="main-content" className="flex-1 pt-[73px]">
             {children}
           </main>
           <Footer />

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import SectionReveal, { RevealItem } from "@/components/SectionReveal";
 import { timeline, certifications, languages } from "@/lib/data";
 
@@ -26,24 +27,25 @@ export default function AboutContent() {
             <RevealItem index={0}>
               <div>
                 <h2 className="font-display text-text mb-6">
-                  Building, not waiting
+                  From software to robotics
                 </h2>
                 <p className="text-text-muted leading-relaxed mb-4">
-                  3rd-year B.Tech CSE at Indus University (2024–2028).
-                  Instead of waiting for a formal internship to start doing real
-                  work, I started shipping products from year one — solving actual
-                  problems for actual users.
+                  I study computer science at Indus University in Ahmedabad (B.Tech, 2024–2028).
+                  My first product started with a question my classmates kept asking:
+                  how many lectures can I miss without dropping below the attendance requirement?
                 </p>
                 <p className="text-text-muted leading-relaxed mb-4">
-                  Three independently shipped products so far: a PWA used by 50+
-                  students daily for attendance planning, an RL-driven IT support
-                  agent built at a hackathon, and a financial sentiment ML pipeline
-                  deployed as a full-stack app with candlestick charting.
+                  The <Link className="text-accent underline" href="/projects/attendance-planner">planner</Link> grew
+                  from a data structures assignment into an app used by 50+ students.
+                  Later, I led backend development for a team building a sports club platform
+                  at a 24-hour hackathon. My favourite problem was making sure two players
+                  couldn’t book the same court.
                 </p>
                 <p className="text-text-muted leading-relaxed">
-                  Every project starts from a real problem and ends with something
-                  deployed — not a notebook, not a demo, a live product with real
-                  users or a submitted deliverable.
+                  In <Link className="text-accent underline" href="/projects/cognition-env">Cognition Env</Link>,
+                  I built a simulated environment where an agent learns from routing mistakes.
+                  Now I’m learning ROS 2 and C. I want to understand what changes when
+                  software has to act on a physical system instead of a simulation.
                 </p>
               </div>
             </RevealItem>
@@ -76,7 +78,7 @@ export default function AboutContent() {
           <SectionReveal>
             <h2 className="font-display text-text mb-2">Build Timeline</h2>
             <p className="font-mono text-[11px] tracking-[0.15em] text-text-dim mb-12">
-              CHRONOLOGICAL · BY COMPLEXITY
+              PROJECTS & HACKATHONS
             </p>
           </SectionReveal>
 
@@ -116,7 +118,7 @@ export default function AboutContent() {
           <SectionReveal>
             <h2 className="font-display text-text mb-2">Certifications</h2>
             <p className="font-mono text-[11px] tracking-[0.15em] text-text-dim mb-8">
-              VERIFIED CREDENTIALS
+              CLOUD & DATA COURSES
             </p>
           </SectionReveal>
 
@@ -150,13 +152,9 @@ export default function AboutContent() {
                   Outside the editor
                 </h2>
                 <p className="text-text-muted leading-relaxed">
-                  Basketball (college team) and chess aren&apos;t just hobbies — they
-                  shape how I think about problems. Basketball is about systems:
-                  positioning, reading the play two moves ahead, executing under
-                  pressure with a team. Chess is pure pattern recognition and
-                  long-range planning. Both feed directly into how I approach
-                  architecture and debugging — finding the structure in
-                  complexity.
+                  I play on my college basketball team. On court, I have a fraction
+                  of a second to decide when to pass. At a chessboard I can spend
+                  minutes on a single move. I like having both in my week.
                 </p>
               </div>
             </RevealItem>

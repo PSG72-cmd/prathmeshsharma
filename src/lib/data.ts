@@ -6,14 +6,19 @@ export interface DemoImage {
 }
 
 export type ProjectDemo =
-  | { type: "none" }
   | { type: "live"; url: string; embeddable: boolean }
-  | { type: "gallery"; images: DemoImage[]; note: string }
-  | { type: "interactive"; component: "concurrency" };
+  | { type: "gallery"; images: DemoImage[]; note: string };
 
 export interface Project {
   slug: string;
   name: string;
+  category: string;
+  role: string;
+  problem: string;
+  flow: string[];
+  decision: string;
+  result: string;
+  next: string;
   tagline: string;
   description: string[];
   stats: { label: string; value: string }[];
@@ -22,7 +27,6 @@ export interface Project {
   repoUrl?: string;
   repoLabel?: string;
   demo: ProjectDemo[];
-  size: "large" | "small";
 }
 
 export interface SkillCategory {
@@ -47,8 +51,15 @@ export const projects: Project[] = [
   {
     slug: "attendance-planner",
     name: "Smart Attendance Planner",
+    category: "Product engineering",
+    role: "Solo developer",
+    problem: "A percentage alone doesn’t tell a student whether they can miss the next class or how many classes they need to catch up.",
+    flow: ["Subject totals", "Target percentage", "Skip or recovery calculation", "Local storage"],
+    decision: "I kept attendance data on the device. Students can start without an account, but their records won’t automatically follow them to a new phone.",
+    result: "More than 50 students have used the planner. PostHog lets me track usage separately from the attendance records.",
+    next: "Add an export and restore option so students can move their records between devices without creating an account.",
     tagline:
-      "Scaled a DSA class project into a live product with 50+ real users.",
+      "An attendance calculator that started as a class assignment and reached 50+ students.",
     description: [
       "Subject-wise bunk planning and low-attendance recovery using greedy-algorithm logic.",
       "Dual-mode engine — Bunk Planner (safe skips) and Recovery Tracker (classes needed to recover attendance) — with live recalculation on every input.",
@@ -69,13 +80,19 @@ export const projects: Project[] = [
         embeddable: true,
       },
     ],
-    size: "small",
   },
   {
     slug: "ccms",
-    name: "Champions Club Management System (CCMS)",
+    name: "Champions Club Management System",
+    category: "Featured · Backend engineering",
+    role: "Backend lead · Team hackathon",
+    problem: "Two club members can see the same free court at the same time. How do you guarantee that only one walks away with a booking?",
+    flow: ["React booking grid", "FastAPI request", "PostgreSQL constraint", "Booking or conflict"],
+    decision: "Checking availability in the UI wasn’t enough. I put the final decision in PostgreSQL so two requests arriving together couldn’t both reserve the same slot.",
+    result: "In the concurrency test, 50 requests competed for one court slot. One booking succeeded. The other 49 were rejected.",
+    next: "Measure wait times and failed transactions across many courts under sustained load, beyond the single-slot test.",
     tagline:
-      "Court booking, bar POS, shop and payments for a sports club. 92 API endpoints, 215 tests, built in 24 hours.",
+      "I led backend development for a 24-hour team build covering court bookings, sales and payments. Fifty requests for one slot produced one booking.",
     description: [
       "Full-stack club management platform built at Odoo x LDCE Ahmedabad Hackathon '26 (October 2026, 24-hour team project). My role: backend lead, plus frontend contributions.",
       "Built the FastAPI + PostgreSQL backend: 92 REST endpoints across 33 tables covering court booking, gear shop and stock, bar POS with kitchen flow, payments ledger, leads, invoices and HR.",
@@ -149,15 +166,20 @@ export const projects: Project[] = [
         ],
         note: "Screenshots from a local run with seeded demo data.",
       },
-      { type: "interactive", component: "concurrency" },
     ],
-    size: "large",
   },
   {
     slug: "financial-sentiment",
-    name: "Financial Sentiment Analysis & Market Prediction",
+    name: "Financial Sentiment Analysis",
+    category: "Applied machine learning",
+    role: "ML & web development",
+    problem: "Words like “debt” can mean very different things in “debt rose” and “debt fell.” Generic sentiment features miss financial context.",
+    flow: ["FiQA + PhraseBank", "Deduplication", "TF-IDF + lexicon", "Sentiment classifier"],
+    decision: "I compared five models using macro-F1 so that performance on smaller classes mattered as much as performance on the largest one.",
+    result: "Logistic regression scored highest at 0.64 macro-F1. This measures text classification, not the ability to predict a stock price.",
+    next: "Compare TF-IDF alone with the combined features on the same held-out split to isolate the contribution of the lexicon.",
     tagline:
-      "End-to-end ML pipeline classifying financial text sentiment on a 6,051-entry corpus.",
+      "I compared five classifiers on 6,051 financial texts. Logistic regression beat the neural network.",
     description: [
       "End-to-end ML pipeline classifying financial text sentiment (positive/negative/neutral) on a combined FiQA + Financial PhraseBank corpus (6,051 entries post-deduplication).",
       "Custom 900+ term financial sentiment lexicon built to resolve domain-specific ambiguity (e.g. \"debt,\" \"liability\") that generic NLP misreads, concatenated with TF-IDF features.",
@@ -185,13 +207,19 @@ export const projects: Project[] = [
         embeddable: true,
       },
     ],
-    size: "large",
   },
   {
     slug: "cognition-env",
     name: "Cognition Env",
+    category: "Reinforcement learning",
+    role: "Environment & agent design",
+    problem: "How can an agent learn to prioritise and route IT support requests without a fixed list of routing rules?",
+    flow: ["Simulated ticket", "Agent decision", "Routing feedback", "Next episode"],
+    decision: "I designed the environment and reward loop around routing outcomes. A correct choice earns a reward and an incorrect one incurs a penalty.",
+    result: "The resulting simulation connects ticket classification, priority and routing in one training loop. It is a hackathon prototype, not a deployed help desk.",
+    next: "Evaluate routing accuracy by ticket type and compare the learned policy with a simple baseline.",
     tagline:
-      "AI-driven training environment for IT support — Scaler School of Technology, OpenEnv Hackathon.",
+      "A simulated help desk where an agent learns to route support tickets through rewards and penalties.",
     description: [
       "AI-driven training environment automating IT support ticket handling end-to-end, no hardcoded logic.",
       "An agent classifies incoming tickets, assigns priority, and routes them to the correct team, improving through reinforcement learning (reward on correct routing, penalty on incorrect) — simulating a real-world IT workflow.",
@@ -202,14 +230,20 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "Reinforcement Learning"],
     repoUrl: "https://github.com/PSG72-cmd/Cognition-Env",
-    demo: [{ type: "none" }],
-    size: "small",
+    demo: [],
   },
   {
     slug: "ai-agent-capstone",
-    name: "BondKeeper — AI Agent Capstone",
+    name: "BondKeeper",
+    category: "AI agents",
+    role: "Solo developer · Google workshop",
+    problem: "A social concierge needs to use information from earlier conversations without asking the same questions every time.",
+    flow: ["Streamlit input", "SQLite memory", "Gemini reasoning", "Suggested action"],
+    decision: "I separated persistent context in SQLite from the reasoning step in Gemini. That gave me a simple way to inspect what the agent could remember across sessions.",
+    result: "I built and documented a working Python agent for the Google Intensive AI Workshop and submitted it through Kaggle.",
+    next: "Give users a preview of the context used for each answer and a way to correct outdated memories.",
     tagline:
-      "Complete AI concierge agent for Google's Intensive AI Workshop, via Kaggle & Streamlit.",
+      "A Gemini concierge that uses saved context to make suggestions across conversations.",
     description: [
       "Built and submitted a complete AI social concierge agent for Google's official Intensive AI Workshop.",
       "Applied multi-step reasoning, context-aware memory, and structured prompt engineering using Gemini models.",
@@ -221,8 +255,7 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "Google Gemini API", "Streamlit", "SQLite"],
     repoUrl: "https://github.com/PSG72-cmd/bondkeeper",
-    demo: [{ type: "none" }],
-    size: "small",
+    demo: [],
   },
 ];
 
@@ -232,20 +265,19 @@ export const skills: SkillCategory[] = [
   {
     label: "AI/ML",
     items: [
-      "Python",
-      "Google Gemini API",
-      "Applied Reinforcement Learning",
-      "Prompt Engineering",
+      "Python · scikit-learn",
+      "TF-IDF · text classification",
+      "Reinforcement learning",
+      "Gemini API · prompt design",
     ],
   },
   {
     label: "FULL-STACK",
     items: [
-      "React",
-      "JavaScript",
-      "HTML/CSS",
-      "Backend Development",
-      "MySQL",
+      "React · Next.js · Tailwind CSS",
+      "TypeScript · JavaScript",
+      "FastAPI · SQLAlchemy · pytest",
+      "PostgreSQL · MySQL · SQLite",
     ],
   },
   {
@@ -253,12 +285,13 @@ export const skills: SkillCategory[] = [
     items: [
       "AWS (EC2, S3, IAM, VPC)",
       "Google Cloud Platform",
+      "Docker Compose · nginx",
       "Linux (Ubuntu Server)",
     ],
   },
 ];
 
-export const currentlyExploring = ["ROS2", "Robotics", "C"];
+export const currentlyExploring = ["ROS 2", "Robotics fundamentals", "C"];
 
 // ─── Certifications ─────────────────────────────────────────────────────────
 
@@ -358,6 +391,7 @@ export const timeline: TimelineEntry[] = [
 export const navItems = [
   { label: "HOME", href: "/" },
   { label: "PROJECTS", href: "/projects" },
+  { label: "PLAYGROUND", href: "/playground" },
   { label: "ABOUT", href: "/about" },
   { label: "CONTACT", href: "/contact" },
 ] as const;

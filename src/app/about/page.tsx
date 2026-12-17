@@ -4,7 +4,7 @@ import AboutContent from "./AboutContent";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Prathmesh Sharma — 3rd-year B.Tech CSE at Indus University, self-directed builder, certifications, and timeline.",
+    "Prathmesh Sharma’s journey from a student attendance planner to backend engineering, reinforcement learning and robotics at Indus University.",
 };
 
 export default function AboutPage() {

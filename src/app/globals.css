@@ -97,6 +97,38 @@ h3 {
   font-weight: 500;
 }
 
+.eyebrow {
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+}
+
+.lab-panel {
+  @apply border border-border bg-surface p-5 sm:p-8;
+}
+
+.lab-field {
+  @apply mt-2 block w-full rounded-none border border-text-dim bg-bg px-3 py-3 text-base text-text;
+}
+
+.portrait {
+  box-shadow: 9px 9px 0 rgb(var(--accent-rgb) / 0.1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait {
+    transition: transform 350ms ease;
+    transform: rotate(1.5deg);
+  }
+
+  .portrait:hover {
+    transform: rotate(0);
+  }
+}
+
 /* ─── Blueprint grid background ───────────────────────────────────────────── */
 
 .blueprint-grid {
@@ -144,20 +176,25 @@ h3 {
 
 /* ─── Hero radial vignette ────────────────────────────────────────────────── */
 
-.hero-vignette {
-  background: radial-gradient(
-    ellipse 60% 50% at 50% 30%,
-    rgb(var(--accent-rgb) / 0.05) 0%,
-    transparent 70%
-  );
+.hero-vignette::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 40% 66% at 78% 50%, rgb(var(--accent-rgb) / 0.11), transparent);
 }
 
-.dark .hero-vignette {
-  background: radial-gradient(
-    ellipse 60% 50% at 50% 30%,
-    rgb(var(--accent-rgb) / 0.04) 0%,
-    transparent 70%
-  );
+.dark .hero-vignette::before {
+  background: radial-gradient(ellipse 34% 62% at var(--light-x, 78%) var(--light-y, 50%), rgb(var(--accent-rgb) / 0.09), transparent);
+}
+
+html:not(.dark) .hero-vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23grain)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
 }
 
 /* ─── Selection ───────────────────────────────────────────────────────────── */
@@ -205,6 +242,10 @@ h3 {
 /* ─── Reduced motion ──────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {

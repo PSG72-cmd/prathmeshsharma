@@ -10,6 +10,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 export default function Nav() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const matches = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-bg/95 backdrop-blur-sm transition-colors duration-200">
@@ -17,6 +18,7 @@ export default function Nav() {
         {/* Typographic Logo Mark (no avatar) */}
         <Link
           href="/"
+          onClick={() => setMobileOpen(false)}
           className="flex items-center min-h-[44px] py-1 font-mono text-sm tracking-widest text-text font-bold hover:text-accent transition-colors duration-200"
           aria-label="Home"
         >
@@ -25,9 +27,9 @@ export default function Nav() {
 
         {/* Desktop Nav Items */}
         <div className="hidden md:flex items-center gap-8">
-          <ul className="flex items-center gap-8">
+          <ul className="flex items-center gap-4 lg:gap-8">
             {navItems.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive = matches(item.href);
               return (
                 <li key={item.href}>
                   <Link
@@ -72,7 +74,7 @@ export default function Nav() {
           <ThemeToggle />
 
           <button
-            className="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] p-2 focus:outline-none"
+            className="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] p-2"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
@@ -108,7 +110,7 @@ export default function Nav() {
           >
             <ul className="flex flex-col px-6 py-4 gap-1">
               {navItems.map((item) => {
-                const isActive = pathname === item.href;
+                const isActive = matches(item.href);
                 return (
                   <li key={item.href}>
                     <Link

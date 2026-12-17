@@ -1,15 +1,15 @@
 "use client";
 
 import type { Project } from "@/lib/data";
-import Button from "@/components/Button";
+import { useState } from "react";
 import DemoGallery from "@/components/DemoGallery";
-import ConcurrencyDemo from "@/components/ConcurrencyDemo";
 
 const labelClasses =
   "font-mono text-[11px] tracking-[0.15em] text-text-dim uppercase mb-4";
 
 export default function ProjectDemo({ project }: { project: Project }) {
-  const blocks = project.demo.filter((block) => block.type !== "none");
+  const [preview, setPreview] = useState(false);
+  const blocks = project.demo;
   if (blocks.length === 0) return null;
 
   return (
@@ -20,7 +20,7 @@ export default function ProjectDemo({ project }: { project: Project }) {
           if (block.type === "live") {
             return (
               <div key="live">
-                {block.embeddable && (
+                {block.embeddable && preview && (
                   <div className="border border-border bg-bg mb-6 h-96 md:h-auto md:aspect-video">
                     <iframe
                       src={block.url}
@@ -32,16 +32,12 @@ export default function ProjectDemo({ project }: { project: Project }) {
                   </div>
                 )}
                 <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                  <Button href={block.url} variant="filled" external>
-                    Open live demo
-                    <span className="sr-only"> of {project.name}</span>
-                  </Button>
                   {block.embeddable && (
-                    <p className="text-text-dim text-sm">
-                      If the preview does not load, open the live demo in a new
-                      tab.
-                    </p>
+                    <button type="button" aria-expanded={preview} onClick={() => setPreview(!preview)} className="min-h-11 border border-accent px-5 font-mono text-sm text-accent">
+                      {preview ? "Close preview" : "Load interactive preview"}
+                    </button>
                   )}
+                  <a href={block.url} target="_blank" rel="noopener noreferrer" className="py-3 text-sm text-accent underline">Open in new tab ↗</a>
                 </div>
               </div>
             );
@@ -51,14 +47,6 @@ export default function ProjectDemo({ project }: { project: Project }) {
               <div key="gallery">
                 <h4 className={labelClasses}>Screenshots</h4>
                 <DemoGallery images={block.images} note={block.note} />
-              </div>
-            );
-          }
-          if (block.type === "interactive" && block.component === "concurrency") {
-            return (
-              <div key="interactive">
-                <h4 className={labelClasses}>Double-booking test</h4>
-                <ConcurrencyDemo />
               </div>
             );
           }

@@ -139,10 +139,10 @@ export default function ConcurrencyDemo() {
     "aria-disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:hover:translate-y-0";
 
   return (
-    <div className="border border-border bg-surface p-6 md:p-8">
+    <div className="border border-border bg-surface p-4 sm:p-6 md:p-8">
       <div className="flex flex-col sm:flex-row sm:items-center gap-8">
         <div
-          className="grid grid-cols-10 gap-2 w-max"
+          className="grid grid-cols-10 gap-1.5 sm:gap-2 w-max"
           aria-hidden="true"
         >
           {Array.from({ length: TOTAL }, (_, i) => (
@@ -190,7 +190,7 @@ export default function ConcurrencyDemo() {
             aria-disabled={sendDisabled}
             className={`${buttonClasses("filled")} ${disabledClasses}`}
           >
-            Send 50 requests to one court slot
+            Simulate 50 requests
           </button>
           <button
             type="button"

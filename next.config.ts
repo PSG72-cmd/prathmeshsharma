@@ -26,6 +26,7 @@ const securityHeaders = [
       "img-src 'self' data: https: blob:",
       "font-src 'self' data: https:",
       "connect-src 'self' https:",
+      "frame-src 'self' https://attendance-bunk-planner.vercel.app https://market-sentiment-kappa.vercel.app",
       "frame-ancestors 'none'",
     ].join("; "),
   },
