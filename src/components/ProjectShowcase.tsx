@@ -72,10 +72,9 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 export default function ProjectShowcase({ featured = false }: { featured?: boolean }) {
-  const ordered = [...projects].sort((a, b) => Number(b.slug === "ccms") - Number(a.slug === "ccms"));
   return (
     <div className="grid gap-5 md:grid-cols-2">
-      {(featured ? ordered.slice(0, 3) : ordered).map(project => <ProjectCard key={project.slug} project={project} />)}
+      {(featured ? projects.slice(0, 3) : projects).map(project => <ProjectCard key={project.slug} project={project} />)}
     </div>
   );
 }

@@ -29,22 +29,15 @@ export default function AboutContent() {
                   From software to robotics
                 </h2>
                 <p className="text-text-muted leading-relaxed mb-4">
-                  I study computer science at Indus University in Ahmedabad (B.Tech, 2024–2028).
-                  My first product started with a question my classmates kept asking:
-                  how many lectures can I miss without dropping below the attendance requirement?
+                  I study computer science at Indus University in Ahmedabad (B.Tech, 2024–2028), with robotics as my minor elective. Early on I built small Arduino robots, including one that follows a path and one that avoids obstacles.
                 </p>
                 <p className="text-text-muted leading-relaxed mb-4">
-                  The <Link className="text-accent underline" href="/projects/attendance-planner">planner</Link> grew
-                  from a data structures assignment into an app used by 50+ students.
-                  Later, I led backend development for a team building a sports club platform
-                  at a 24-hour hackathon. My favourite problem was making sure two players
-                  couldn’t book the same court.
+                  Most of my work since then has been software. I turned a data structures assignment into a{" "}
+                  <Link className="text-accent underline" href="/projects/attendance-planner">planner</Link> used by 50+ students, and led backend development for a sports club platform at a 24-hour hackathon. In{" "}
+                  <Link className="text-accent underline" href="/projects/cognition-env">Cognition Env</Link>, I built a simulated environment where an agent is rewarded or penalised for each routing decision.
                 </p>
                 <p className="text-text-muted leading-relaxed">
-                  In <Link className="text-accent underline" href="/projects/cognition-env">Cognition Env</Link>,
-                  I built a simulated environment where an agent learns from routing mistakes.
-                  Now I’m learning ROS 2 and C. I want to understand what changes when
-                  software has to act on a physical system instead of a simulation.
+                  Robotics isn&apos;t my core background yet. What I bring is a way of working: understand the problem, try the simplest thing that could work, then test it until I trust it. Now I&apos;m learning ROS 2 to apply that to software that has to act on a physical system.
                 </p>
               </div>
             </RevealItem>

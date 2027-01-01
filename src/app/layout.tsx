@@ -4,6 +4,7 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Providers from "@/components/Providers";
+import { headline } from "@/lib/data";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -27,19 +28,22 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const description = "Prathmesh Sharma builds web apps and machine learning systems in Ahmedabad. Explore his case studies, live projects and interactive experiments.";
+const title = `Prathmesh Sharma — ${headline}`;
+const description = "Prathmesh Sharma solves problems with software and is moving into robotics. See the problems he has worked through, his Arduino builds and his case studies.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://prathmeshsharma-ten.vercel.app"),
   title: {
-    default: "Prathmesh Sharma — AI/ML & Full-Stack Developer",
+    default: title,
     template: "%s — Prathmesh Sharma",
   },
   description,
   keywords: [
     "Prathmesh Sharma",
-    "AI/ML developer",
-    "full-stack developer",
+    "robotics software",
+    "ROS 2",
+    "Arduino",
+    "reinforcement learning",
     "portfolio",
     "B.Tech CSE",
     "React",
@@ -51,13 +55,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://prathmeshsharma-ten.vercel.app",
-    title: "Prathmesh Sharma — AI/ML & Full-Stack Developer",
+    title,
     description,
     siteName: "Prathmesh Sharma",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Prathmesh Sharma — AI/ML & Full-Stack Developer",
+    title,
     description,
   },
   robots: {

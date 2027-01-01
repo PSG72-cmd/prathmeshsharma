@@ -5,8 +5,10 @@ import Button from "@/components/Button";
 import Hero from "@/components/Hero";
 import ProjectShowcase from "@/components/ProjectShowcase";
 import Highlights from "@/components/Highlights";
+import RobotBuilds from "@/components/RobotBuilds";
+import SolvedProblems from "@/components/SolvedProblems";
 import SectionReveal, { RevealItem } from "@/components/SectionReveal";
-import { skills, currentlyExploring } from "@/lib/data";
+import { headline, skills } from "@/lib/data";
 
 export default function HomePage() {
   return (
@@ -16,12 +18,12 @@ export default function HomePage() {
         <div className="corner-brackets mx-auto max-w-6xl px-6 py-14 md:px-8 md:py-20 lg:py-24">
           <div className="grid items-center gap-12 md:grid-cols-[1.6fr_1fr]">
             <div>
-              <p className="eyebrow flex items-center gap-3"><span className="h-px w-8 bg-accent" />AI/ML & full-stack developer</p>
+              <p className="eyebrow flex items-center gap-3 text-balance"><span className="h-px w-8 shrink-0 bg-accent" />{headline}</p>
               <h1 className="mt-5 text-[clamp(2.6rem,11vw,6.5rem)] leading-[0.99] tracking-[-0.045em] md:text-[clamp(3rem,7.7vw,6.5rem)]">
                 Prathmesh <span className="block text-accent">Sharma</span>
               </h1>
               <p className="mt-6 max-w-lg text-base leading-relaxed md:text-lg">
-                I build web apps and machine learning systems. I turned a class assignment into a planner used by 50+ students and led the backend for a sports club platform built in 24 hours.
+                Robotics isn&apos;t my core background yet, but give me a problem and I&apos;ll work it through to a tested solution. I&apos;ve done it with court bookings, attendance and machine learning, and built path-following and obstacle-avoiding robots with Arduino. Now I&apos;m learning ROS 2.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Button href="/projects" variant="filled">View my work →</Button>
@@ -55,6 +57,10 @@ export default function HomePage() {
         </div>
       </Hero>
       <Highlights />
+      <div className="mx-auto max-w-6xl space-y-16 px-6 pt-16 md:space-y-24 md:px-8 md:pt-24">
+        <RobotBuilds />
+        <SolvedProblems />
+      </div>
 
       {/* ─── 2. Featured Work (Bento Grid) ─────────────────────────────────── */}
       <section className="mx-auto max-w-6xl px-6 md:px-8 py-16 md:py-24">
@@ -64,7 +70,7 @@ export default function HomePage() {
         </div>
         <ProjectShowcase featured />
         <div className="mt-6 flex flex-wrap items-center justify-between gap-6 border border-border bg-surface p-6 sm:p-9">
-          <div><h3>Engineering playground</h3><p className="mt-2">Race 50 booking requests, plan attendance or score a headline.</p></div>
+          <div><h3>Engineering playground</h3><p className="mt-2">Plan a robot&apos;s path, race 50 booking requests or score a headline.</p></div>
           <Button href="/playground" variant="outline">Try the demos →</Button>
         </div>
       </section>
@@ -79,7 +85,7 @@ export default function HomePage() {
         </SectionReveal>
 
         {/* Core production domains */}
-        <SectionReveal stagger className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <SectionReveal stagger className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {skills.map((category, i) => (
             <RevealItem key={category.label} index={i}>
               <div className="border border-border bg-surface p-6 md:p-8 corner-brackets h-full">
@@ -101,37 +107,14 @@ export default function HomePage() {
           ))}
         </SectionReveal>
 
-        {/* Clearly labeled "Currently Exploring" sub-strip */}
-        <SectionReveal className="mt-6">
-          <div className="border border-border bg-surface/60 p-5 md:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <span className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase font-medium">
-                CURRENTLY EXPLORING
-              </span>
-              <p className="text-text-dim font-mono text-[11px] mt-1">
-                Learning how software interacts with hardware
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              {currentlyExploring.map((item) => (
-                <span
-                  key={item}
-                  className="font-mono text-[11px] tracking-wider text-text-muted border border-border bg-bg/50 px-3 py-1.5"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        </SectionReveal>
       </section>
 
       {/* ─── 4. Closing CTA ───────────────────────────────────────────────── */}
       <section className="border-t border-border">
         <SectionReveal className="mx-auto max-w-6xl px-6 md:px-8 py-16 md:py-24 text-center">
-          <h2 className="font-display text-text mb-4">Let’s talk</h2>
+          <h2 className="font-display text-text mb-4">Have a problem to solve?</h2>
           <p className="text-text-muted mb-8 max-w-md mx-auto text-sm md:text-base">
-            Have a project, internship or robotics experiment in mind?
+            Tell me about it, whether it&apos;s a project, an internship or a robotics experiment.
           </p>
           <Button href="/contact" variant="filled">
             Get in touch

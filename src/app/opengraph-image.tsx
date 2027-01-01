@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
+import { headline } from "@/lib/data";
 
-export const alt = "Prathmesh Sharma · AI/ML & full-stack developer · Ahmedabad, India";
+export const alt = `Prathmesh Sharma · ${headline} · Ahmedabad, India`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -13,7 +14,7 @@ export default function SocialImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <span style={{ fontSize: 98, fontWeight: 700, letterSpacing: -5 }}>Prathmesh Sharma</span>
-          <span style={{ fontSize: 44, color: "#F4D9A0" }}>AI/ML &amp; full-stack developer</span>
+          <span style={{ fontSize: 42, lineHeight: 1.2, marginTop: 12, maxWidth: 910, color: "#F4D9A0" }}>{headline}</span>
         </div>
         <span style={{ fontSize: 25, letterSpacing: 3 }}>CASE STUDIES   /   LIVE APPS   /   PLAYGROUND</span>
       </div>

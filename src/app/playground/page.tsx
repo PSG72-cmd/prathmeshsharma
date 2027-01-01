@@ -1,13 +1,16 @@
 import Link from "next/link";
+import PathPlannerDemo from "@/components/PathPlannerDemo";
 import ConcurrencyDemo from "@/components/ConcurrencyDemo";
 import { AttendanceDemo, MemoryDemo, RoutingDemo, SentimentDemo } from "@/components/Experiments";
+import { projects } from "@/lib/data";
 
 export const metadata = {
   title: "Engineering playground",
-  description: "Try five browser-based experiments from Prathmesh Sharma’s projects, from concurrent bookings to sentiment analysis.",
+  description: "Try six browser-based experiments by Prathmesh Sharma, from A* path planning to concurrent bookings and sentiment analysis.",
 };
 
 const experiments = [
+  { slug: "path-planner", title: "Path planner", description: "Draw walls and watch A* find the shortest route for a small robot. This is a browser simulation, not code from one of my robots.", Demo: PathPlannerDemo },
   { slug: "ccms", title: "Booking race", description: "Simulate 50 people trying to reserve the same court. The browser animates the outcome of a database constraint; it doesn’t contact the club server.", Demo: ConcurrencyDemo },
   { slug: "attendance-planner", title: "Attendance planner", description: "Adjust a subject’s totals to see how many classes you can miss or need to attend. Each class counts equally.", Demo: AttendanceDemo },
   { slug: "financial-sentiment", title: "Headline scorer", description: "Explore how a tiny financial vocabulary changes the score of a headline. Edit the text to test its limits.", Demo: SentimentDemo },
@@ -29,7 +32,9 @@ export default function Playground() {
             <p className="eyebrow">Experiment / 0{i + 1}</p>
             <h2 className="my-4 text-3xl">{title}</h2>
             <p>{description}</p>
-            <Link href={`/projects/${slug}`} className="mt-5 inline-block py-2 font-mono text-sm text-accent hover:underline">Read case study →</Link>
+            {projects.some(project => project.slug === slug) && (
+              <Link href={`/projects/${slug}`} className="mt-5 inline-block py-2 font-mono text-sm text-accent hover:underline">Read case study →</Link>
+            )}
           </div>
           <div className="min-w-0"><Demo /></div>
         </section>

@@ -45,10 +45,61 @@ export interface SocialLink {
   type: "email" | "github" | "linkedin" | "resume";
 }
 
+export const headline = "Problem solver with a software background, moving into robotics";
+
+export interface RobotBuild {
+  name: string;
+  platform: string;
+  status: "Built" | "In progress";
+  summary: string;
+}
+
+export const robotBuilds: RobotBuild[] = [
+  {
+    name: "Path-following robot",
+    platform: "Arduino",
+    status: "Built",
+    summary: "A small mobile robot that follows a path on its own.",
+  },
+  {
+    name: "Obstacle-avoiding robot",
+    platform: "Arduino",
+    status: "Built",
+    summary: "A small mobile robot that detects obstacles and steers around them.",
+  },
+];
+
+export interface SolvedProblem {
+  slug: string;
+  problem: string;
+  approach: string;
+  result: string;
+}
+
+export const solvedProblems: SolvedProblem[] = [
+  {
+    slug: "ccms",
+    problem: "Two people try to book the same court at the same moment.",
+    approach: "I moved the final decision out of the interface and into a database constraint.",
+    result: "50 simultaneous requests for one slot, exactly 1 booking.",
+  },
+  {
+    slug: "attendance-planner",
+    problem: "An attendance percentage doesn't tell you how many classes you can miss.",
+    approach: "I turned the rule into a calculator for safe skips and recovery classes.",
+    result: "Used by 50+ students.",
+  },
+  {
+    slug: "financial-sentiment",
+    problem: "Words like “debt” change meaning with context, and generic sentiment features miss it.",
+    approach: "I built a 900+ term financial lexicon and compared five classifiers.",
+    result: "Best model: 0.64 macro-F1 on 6,051 texts.",
+  },
+];
+
 // ─── Projects ────────────────────────────────────────────────────────────────
 
-export const projects: Project[] = [
-  {
+const attendancePlanner: Project = {
     slug: "attendance-planner",
     name: "Smart Attendance Planner",
     category: "Product engineering",
@@ -80,8 +131,9 @@ export const projects: Project[] = [
         embeddable: true,
       },
     ],
-  },
-  {
+};
+
+const ccms: Project = {
     slug: "ccms",
     name: "Champions Club Management System",
     category: "Featured · Backend engineering",
@@ -167,8 +219,9 @@ export const projects: Project[] = [
         note: "Screenshots from a local run with seeded demo data.",
       },
     ],
-  },
-  {
+};
+
+const financialSentiment: Project = {
     slug: "financial-sentiment",
     name: "Financial Sentiment Analysis",
     category: "Applied machine learning",
@@ -207,8 +260,9 @@ export const projects: Project[] = [
         embeddable: true,
       },
     ],
-  },
-  {
+};
+
+const cognitionEnv: Project = {
     slug: "cognition-env",
     name: "Cognition Env",
     category: "Reinforcement learning",
@@ -219,10 +273,10 @@ export const projects: Project[] = [
     result: "The resulting simulation connects ticket classification, priority and routing in one training loop. It is a hackathon prototype, not a deployed help desk.",
     next: "Evaluate routing accuracy by ticket type and compare the learned policy with a simple baseline.",
     tagline:
-      "A simulated help desk where an agent learns to route support tickets through rewards and penalties.",
+      "A simulated help desk where an agent is rewarded for routing support tickets correctly and penalised for mistakes.",
     description: [
       "AI-driven training environment automating IT support ticket handling end-to-end, no hardcoded logic.",
-      "An agent classifies incoming tickets, assigns priority, and routes them to the correct team, improving through reinforcement learning (reward on correct routing, penalty on incorrect) — simulating a real-world IT workflow.",
+      "An agent classifies incoming tickets, assigns priority and routes them to a team. Correct routing earns a reward and incorrect routing a penalty.",
     ],
     stats: [
       { label: "EVENT", value: "HACKATHON" },
@@ -231,8 +285,9 @@ export const projects: Project[] = [
     stack: ["Python", "Reinforcement Learning"],
     repoUrl: "https://github.com/PSG72-cmd/Cognition-Env",
     demo: [],
-  },
-  {
+};
+
+const bondKeeper: Project = {
     slug: "ai-agent-capstone",
     name: "BondKeeper",
     category: "AI agents",
@@ -256,12 +311,28 @@ export const projects: Project[] = [
     stack: ["Python", "Google Gemini API", "Streamlit", "SQLite"],
     repoUrl: "https://github.com/PSG72-cmd/bondkeeper",
     demo: [],
-  },
+};
+
+export const projects: Project[] = [
+  cognitionEnv,
+  financialSentiment,
+  ccms,
+  attendancePlanner,
+  bondKeeper,
 ];
 
 // ─── Skills ──────────────────────────────────────────────────────────────────
 
 export const skills: SkillCategory[] = [
+  {
+    label: "ROBOTICS & EMBEDDED",
+    items: [
+      "Arduino",
+      "ROS 2 (beginner)",
+      "C++ (coursework) · C",
+      "Linux (Ubuntu)",
+    ],
+  },
   {
     label: "AI/ML",
     items: [
@@ -286,12 +357,9 @@ export const skills: SkillCategory[] = [
       "AWS (EC2, S3, IAM, VPC)",
       "Google Cloud Platform",
       "Docker Compose · nginx",
-      "Linux (Ubuntu Server)",
     ],
   },
 ];
-
-export const currentlyExploring = ["ROS 2", "Robotics fundamentals", "C"];
 
 // ─── Certifications ─────────────────────────────────────────────────────────
 
@@ -316,8 +384,8 @@ export const languages: string[] = [
   "English",
   "Hindi",
   "Gujarati",
-  "Japanese",
-  "French",
+  "Japanese (beginner)",
+  "French (beginner)",
 ];
 
 // ─── Social Links ────────────────────────────────────────────────────────────
@@ -376,7 +444,7 @@ export const timeline: TimelineEntry[] = [
     date: "2025",
     title: "Financial Sentiment Analysis",
     description:
-      "End-to-end ML pipeline with custom lexicon, benchmarked 5 algorithms, deployed full-stack app.",
+      "Built an ML pipeline with a custom lexicon, benchmarked five algorithms and deployed a web app.",
   },
   {
     date: "2026",

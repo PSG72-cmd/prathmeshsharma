@@ -4,7 +4,7 @@ import AboutContent from "./AboutContent";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Prathmesh Sharma’s journey from a student attendance planner to backend engineering, reinforcement learning and robotics at Indus University.",
+    "Prathmesh Sharma's path from Arduino robots and software projects to robotics software at Indus University.",
 };
 
 export default function AboutPage() {
